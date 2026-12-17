@@ -475,10 +475,10 @@
           </div>
           <div class="about-meta-item">
             <p class="about-meta-label">Major</p>
-            <p class="about-meta-value">M.S. Robotics Engineering</p>
+            <p class="about-meta-value">MEng Robotics (BSE Robotics, 2025)</p>
           </div>
           <div class="about-meta-item">
-            <p class="about-meta-label">Expected Grad</p>
+            <p class="about-meta-label">Graduation</p>
             <p class="about-meta-value">December 2026</p>
           </div>
           <div class="about-meta-item">
@@ -487,7 +487,7 @@
           </div>
           <div class="about-meta-item">
             <p class="about-meta-label">Email</p>
-            <p class="about-meta-value"><a href="mailto:whasey@umich.edu" style="color:var(--accent);text-decoration:none;"><span class="__cf_email__" data-cfemail="4c3523390c3921252f2462292839">[email&#160;protected]</span></a></p>
+            <p class="about-meta-value"><a href="mailto:whasey@umich.edu" style="color:var(--accent);text-decoration:none;">whasey@umich.edu</a></p>
           </div>
         </div>
 
@@ -497,20 +497,23 @@
             I'm passionate about using robotics to improve the day to day lives of people around the globe. 
           </p>
           <p>
-            I'm actively looking for internships in robotics, software engineering, and embedded systems. Outside of coursework, I enjoy sports, meeting new people, and traveling.
+            I'm looking for full-time roles in robotics, controls, and software engineering. Outside of coursework, I enjoy sports, meeting new people, and traveling.
           </p>
           <div class="tag-list">
             <span class="tag">Python</span>
             <span class="tag">C++</span>
             <span class="tag">Java</span>
             <span class="tag">SolidWorks</span>
-            <span class="tag">MatLAB</span>
+            <span class="tag">MATLAB</span>
             <span class="tag">PyTorch</span>
             <span class="tag">SLAM</span>
             <span class="tag">Controllers</span>
             <span class="tag">Machining</span>
             <span class="tag">Motion Planning</span>
             <span class="tag">Sensor Fusion</span>
+            <span class="tag">ROS 2</span>
+            <span class="tag">Kalman &amp; Particle Filters</span>
+            <span class="tag">PID Control</span>
           </div>
         </div>
 
@@ -579,6 +582,53 @@
           </div>
         </div>
 
+        <!-- Project 4 -->
+        <div class="project-card reveal">
+          <p class="project-number">04</p>
+          <h2 class="project-title">Soft Origami Actuators for Haptics</h2>
+          <p class="project-course">Graduate Research (ROB 590), Prof. R. Brent Gillespie · Fall 2026</p>
+          <p class="project-desc">
+            This research designs rifted Kresling origami prisms as soft actuators for haptic devices. I searched
+            7,774 candidate geometries in Python and narrowed them to 36; the best design compresses to 3.8% of its
+            full height. I derived its dynamics symbolically with Kane's method, matched an independent 6-DOF model
+            within 0.09% across all 42 test designs, and built a browser-based 3D simulator from the generated equations.
+            A first-author paper for the IEEE World Haptics Conference is in preparation.
+          </p>
+          <div class="project-footer">
+            <span class="project-link" style="border:none;cursor:default;">Paper in preparation</span>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card reveal">
+          <p class="project-number">05</p>
+          <h2 class="project-title">EKF vs Particle Filter Localization</h2>
+          <p class="project-course">Algorithmic Robotics (EECS 465) · Fall 2025</p>
+          <p class="project-desc">
+            With a teammate, I compared an extended Kalman filter and a 1,000-particle filter for estimating a PR2
+            robot's pose from noisy position readings in PyBullet. I built the A* path generator, the sensor noise
+            model, the test environments, and the script that runs all 7 test scenarios. The EKF cut position error
+            by 49.5% to 57.3% in every scenario, while the particle filter cut it 73.7% on a zig-zag path with heavy,
+            outlier-prone noise, where the EKF managed 55.1%.
+          </p>
+          <div class="project-footer">
+            <a class="project-link" href="https://github.com/williamm3926/ekf-vs-particle-filter-localization" target="_blank" rel="noopener">View Code →</a>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card reveal">
+          <p class="project-number">06</p>
+          <h2 class="project-title">Autonomous Mapping and Exploration</h2>
+          <p class="project-course">ROB 330 · Fall 2024</p>
+          <p class="project-desc">
+            Working in a team, I took a LiDAR-equipped differential-drive robot from wheel calibration and
+            odometry to full autonomy. With a teammate, I worked out the odometry and particle filter math and designed the A* planner,
+            and the team built occupancy grid mapping, particle filter SLAM running about 8,000 particles at 6 Hz on a
+            Raspberry Pi, and frontier exploration that let the robot map and escape an unknown maze on its own.
+          </p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -588,7 +638,7 @@
     <div class="container">
       <p class="section-label reveal">Résumé</p>
       <p class="resume-intro reveal">
-        Download my résumé or view it below. Last updated March 27 2026.
+        Download my résumé or view it below. Last updated December 17, 2026.
       </p>
 
       <div class="resume-actions reveal">
