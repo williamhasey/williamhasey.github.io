@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos and Photos | William Hasey</title>
+  <meta name="description" content="Videos and photos of William Hasey's robotics projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">William Hasey</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="media.html" aria-current="page">Videos &amp; Photos</a>
+      <a href="index.html#resume">Résumé</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Videos and photos</h2>
+    <p class="lead">The robots running, and the hardware up close. Select a photo to see it full size.</p>
+
+    <nav class="media-nav" aria-label="Projects on this page">
+      <a href="#mbot">Autonomous mapping</a>
+      <a href="#hiss">H.I.S.S. crate</a>
+      <a href="#wormbot">WormBot</a>
+      <a href="#ballbot">Ball-balancing robot</a>
+    </nav>
+
+    <div class="media-group" id="mbot">
+      <h3>Autonomous mapping and exploration</h3>
+      <p>The MBot following waypoints, building a map with particle filter SLAM, and finding its own way out of an unknown maze. Each screen recording shows the map, the particles, and the planned path live.</p>
+      <div class="video-grid">
+        <figure>
+          <video class="portrait" controls preload="none" playsinline poster="media/videos/mbot-maze-run.jpg"><source src="media/videos/mbot-maze-run.mp4" type="video/mp4" /></video>
+          <figcaption>Driving a taped course with odometry and the PID motion controller.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline poster="media/videos/mbot-slam-run.jpg"><source src="media/videos/mbot-slam-run.mp4" type="video/mp4" /></video>
+          <figcaption>Mapping a maze with particle filter SLAM.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline poster="media/videos/mbot-slam-map.jpg"><source src="media/videos/mbot-slam-map.mp4" type="video/mp4" /></video>
+          <figcaption>The map and pose estimate from the same run, as the robot saw it.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline poster="media/videos/mbot-escape-run.jpg"><source src="media/videos/mbot-escape-run.mp4" type="video/mp4" /></video>
+          <figcaption>Escaping an unknown maze with frontier exploration and A* planning.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline poster="media/videos/mbot-escape-map.jpg"><source src="media/videos/mbot-escape-map.mp4" type="video/mp4" /></video>
+          <figcaption>The map, frontiers, and planned path during the escape.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="media-group" id="hiss">
+      <h3>H.I.S.S. crate</h3>
+      <p>From concept sketches to the finished crate built for the Detroit Zoo.</p>
+      <div class="photo-grid">
+        <figure><button type="button" data-full="media/photos/hiss-crate-finished.jpg" data-caption="The finished crate"><img src="media/photos/hiss-crate-finished.jpg" alt="The finished crate seen from the side" loading="lazy" /></button><figcaption>The finished crate</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/hiss-crate-angle.jpg" data-caption="The crate on its wheeled base"><img src="media/photos/hiss-crate-angle.jpg" alt="The crate on its wheeled base" loading="lazy" /></button><figcaption>On its wheeled base</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/hiss-control-electronics.jpg" data-caption="Solid-state relay system that switches the heat panel"><img src="media/photos/hiss-control-electronics.jpg" alt="Solid-state relay system wired to the controller" loading="lazy" /></button><figcaption>Solid-state relay system</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/hiss-heat-panel-wiring.jpg" data-caption="Radiant heat panel during the build: heat cable woven through pegboard"><img src="media/photos/hiss-heat-panel-wiring.jpg" alt="Heat cable woven through pegboard for the radiant heat panel" loading="lazy" /></button><figcaption>Radiant heat panel build</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/hiss-cad-render.jpg" data-caption="CAD model of the final design"><img src="media/photos/hiss-cad-render.jpg" alt="CAD model of the crate" loading="lazy" /></button><figcaption>CAD model</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/hiss-concept-sketches.jpg" data-caption="Early concept sketches"><img src="media/photos/hiss-concept-sketches.jpg" alt="Hand-drawn concept sketches of three crate designs" loading="lazy" /></button><figcaption>Concept sketches</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="media-group" id="wormbot">
+      <h3>WormBot</h3>
+      <p>The Kresling origami actuators and the robot on its test bench before the Robosoft competition.</p>
+      <div class="photo-grid">
+        <figure><button type="button" data-full="media/photos/wormbot-test-setup.jpg" data-caption="WormBot connected to its valves on the test bench"><img src="media/photos/wormbot-test-setup.jpg" alt="WormBot connected to its valves on the test bench" loading="lazy" /></button><figcaption>Test bench setup</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/wormbot-prototype.jpg" data-caption="Printed prototype with flexible feet"><img src="media/photos/wormbot-prototype.jpg" alt="Printed WormBot prototype with flexible feet" loading="lazy" /></button><figcaption>Printed prototype</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/wormbot-prototype-closeup.jpg" data-caption="Close-up of the folded actuator"><img src="media/photos/wormbot-prototype-closeup.jpg" alt="Close-up of a folded origami actuator" loading="lazy" /></button><figcaption>Actuator close-up</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/wormbot-kresling-actuator.jpg" data-caption="A single Kresling actuator"><img src="media/photos/wormbot-kresling-actuator.jpg" alt="A single Kresling origami actuator" loading="lazy" /></button><figcaption>Kresling actuator</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/wormbot-cad.jpg" data-caption="CAD model of the three-actuator body"><img src="media/photos/wormbot-cad.jpg" alt="CAD model of WormBot's three-actuator body" loading="lazy" /></button><figcaption>CAD model</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="media-group" id="ballbot">
+      <h3>Ball-balancing robot</h3>
+      <p>Three omni-wheels, an IMU, and a Raspberry Pi on a stacked base built to ride a basketball.</p>
+      <div class="photo-grid">
+        <figure><button type="button" data-full="media/photos/ballbot-1.jpg" data-caption="The ball-balancing robot"><img src="media/photos/ballbot-1.jpg" alt="The ball-balancing robot with three omni-wheels" loading="lazy" /></button><figcaption>Assembled robot</figcaption></figure>
+        <figure><button type="button" data-full="media/photos/ballbot-2.jpg" data-caption="Omni-wheel drive and electronics"><img src="media/photos/ballbot-2.jpg" alt="Omni-wheel drive and stacked electronics" loading="lazy" /></button><figcaption>Drive and electronics</figcaption></figure>
+      </div>
+    </div>
+
+    <p class="coming">More videos of these projects are on the way.</p>
+  </div>
+</section>
+</main>
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <button class="close" type="button">Close</button>
+  <img src="" alt="" />
+  <p></p>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>William Hasey, Ann Arbor, MI</span>
+    <nav aria-label="Footer">
+      <a href="https://linkedin.com/in/william-hasey">LinkedIn</a>
+      <a href="https://github.com/williamm3926">GitHub</a>
+      <a href="mailto:whasey@umich.edu">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const box = document.querySelector('dialog.lightbox');
+  const boxImg = box.querySelector('img');
+  const boxText = box.querySelector('p');
+  document.querySelectorAll('.photo-grid button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      boxImg.src = btn.dataset.full;
+      boxImg.alt = btn.querySelector('img').alt;
+      boxText.textContent = btn.dataset.caption;
+      box.showModal();
+    });
+  });
+  box.querySelector('.close').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  // Only one video plays at a time
+  document.querySelectorAll('video').forEach((v) => {
+    v.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause(); });
+    });
+  });
+</script>
+</body>
+</html>

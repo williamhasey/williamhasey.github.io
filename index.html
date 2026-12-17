@@ -3,704 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>William Hasey — Portfolio</title>
-
-  <!-- Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <title>William Hasey | Robotics Engineer</title>
+  <meta name="description" content="William Hasey, robotics engineer (MEng, University of Michigan). Projects in controls, state estimation, soft robotics, and embedded hardware." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ── Reset & Tokens ─────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:        #F7F6F3;
-      --surface:   #EEECEA;
-      --border:    #DEDBD6;
-      --text:      #1C1C1A;
-      --muted:     #7A7772;
-      --accent:    #2E5E4E;      /* deep forest green */
-      --accent-lt: #EBF2EF;
-
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-body:    'DM Sans', system-ui, sans-serif;
-
-      --max-w: 780px;
-      --nav-h: 64px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Nav ────────────────────────────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--nav-h);
-      background: rgba(247, 246, 243, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 3rem);
-    }
-
-    .nav-name {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ── Layout wrapper ─────────────────────────────────────────────── */
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 clamp(1.5rem, 5vw, 2.5rem);
-    }
-
-    section {
-      padding-top: calc(var(--nav-h) + 5rem);
-      padding-bottom: 5rem;
-    }
-
-    section + section {
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── Section labels ─────────────────────────────────────────────── */
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    /* ── Hero ───────────────────────────────────────────────────────── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: var(--nav-h);
-      padding-bottom: 0;
-      border-top: none;
-    }
-
-    #hero .container { width: 100%; }
-
-    .hero-eyebrow {
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.1s ease forwards;
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(3.2rem, 8vw, 5.5rem);
-      font-weight: 500;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.25s ease forwards;
-    }
-
-    .hero-tagline {
-      font-size: 1.1rem;
-      font-weight: 300;
-      color: var(--muted);
-      max-width: 480px;
-      line-height: 1.65;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.4s ease forwards;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 2.5rem;
-      padding: 0.7rem 1.5rem;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.2s;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.55s ease forwards;
-    }
-
-    .hero-cta:hover { opacity: 0.85; transform: translateY(-1px); }
-
-    /* ── About ──────────────────────────────────────────────────────── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    @media (max-width: 560px) {
-      .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-    }
-
-    .about-meta { }
-
-    .about-meta-item {
-      margin-bottom: 1.25rem;
-    }
-
-    .about-meta-label {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.2rem;
-    }
-
-    .about-meta-value {
-      font-size: 0.95rem;
-      color: var(--text);
-      font-weight: 400;
-    }
-
-    .about-bio p {
-      font-size: 1.05rem;
-      color: var(--text);
-      margin-bottom: 1rem;
-    }
-
-    .about-bio p:last-child { margin-bottom: 0; }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 1.5rem;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      font-weight: 400;
-      background: var(--accent-lt);
-      color: var(--accent);
-      padding: 0.25rem 0.65rem;
-      border-radius: 3px;
-      letter-spacing: 0.02em;
-    }
-
-    /* ── Projects ───────────────────────────────────────────────────── */
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2rem 2.25rem;
-      transition: box-shadow 0.2s, transform 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .project-card:hover {
-      box-shadow: 0 6px 24px rgba(0,0,0,0.07);
-      transform: translateY(-2px);
-    }
-
-    .project-number {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text);
-      margin-bottom: 0.6rem;
-    }
-
-    .project-course {
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .project-desc {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .project-footer {
-      margin-top: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .project-link {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 1px;
-      transition: opacity 0.2s;
-    }
-
-    .project-link:hover { opacity: 0.7; }
-
-    /* ── Resume ─────────────────────────────────────────────────────── */
-    .resume-intro {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
-      max-width: 480px;
-    }
-
-    .resume-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 3rem;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.7rem 1.4rem;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-decoration: none;
-      letter-spacing: 0.03em;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.7rem 1.4rem;
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-decoration: none;
-      letter-spacing: 0.03em;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
-
-    /* PDF embed placeholder */
-    .resume-embed {
-      width: 100%;
-      aspect-ratio: 8.5 / 11;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 0.75rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .resume-embed-icon { font-size: 2rem; }
-
-    /* Replace the above with an <iframe> once you have your PDF hosted: */
-    /*
-    .resume-iframe {
-      width: 100%;
-      aspect-ratio: 8.5 / 11;
-      border: none;
-      border-radius: 8px;
-    }
-    */
-
-    /* ── Footer ─────────────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem clamp(1.5rem, 5vw, 3rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-name {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .footer-links a {
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--accent); }
-
-    /* ── Animations ─────────────────────────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ── Navigation ────────────────────────────────────────────── -->
-  <nav>
-    <a class="nav-name" href="#hero">William</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#resume">Résumé</a></li>
-    </ul>
-  </nav>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">William Hasey</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="media.html">Videos &amp; Photos</a>
+      <a href="#resume">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- ── Hero ──────────────────────────────────────────────────── -->
-  <section id="hero">
-    <div class="container">
-      <p class="hero-eyebrow">Portfolio</p>
-      <h1 class="hero-name">William<br>Hasey</h1>
-      <p class="hero-tagline">
-        Graduate Robotics student at the University of Michigan, interested in Navigation, Perception, and Deep Learning.
-      </p>
-      <a href="#about" class="hero-cta">Learn more ↓</a>
-    </div>
-  </section>
+<main>
 
-  <!-- ── About ─────────────────────────────────────────────────── -->
-  <section id="about">
-    <div class="container">
-      <p class="section-label reveal">About</p>
-      <div class="about-grid">
-
-        <div class="about-meta reveal">
-          <div class="about-meta-item">
-            <p class="about-meta-label">University</p>
-            <p class="about-meta-value">University of Michigan</p>
-          </div>
-          <div class="about-meta-item">
-            <p class="about-meta-label">Major</p>
-            <p class="about-meta-value">MEng Robotics (BSE Robotics, 2025)</p>
-          </div>
-          <div class="about-meta-item">
-            <p class="about-meta-label">Graduation</p>
-            <p class="about-meta-value">December 2026</p>
-          </div>
-          <div class="about-meta-item">
-            <p class="about-meta-label">Location</p>
-            <p class="about-meta-value">Ann Arbor, MI</p>
-          </div>
-          <div class="about-meta-item">
-            <p class="about-meta-label">Email</p>
-            <p class="about-meta-value"><a href="mailto:whasey@umich.edu" style="color:var(--accent);text-decoration:none;">whasey@umich.edu</a></p>
-          </div>
-        </div>
-
-        <div class="about-bio reveal">
-          <p>
-            Hi, I'm William — a graduate student studying robotics at the University of Michigan. 
-            I'm passionate about using robotics to improve the day to day lives of people around the globe. 
-          </p>
-          <p>
-            I'm looking for full-time roles in robotics, controls, and software engineering. Outside of coursework, I enjoy sports, meeting new people, and traveling.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Python</span>
-            <span class="tag">C++</span>
-            <span class="tag">Java</span>
-            <span class="tag">SolidWorks</span>
-            <span class="tag">MATLAB</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">SLAM</span>
-            <span class="tag">Controllers</span>
-            <span class="tag">Machining</span>
-            <span class="tag">Motion Planning</span>
-            <span class="tag">Sensor Fusion</span>
-            <span class="tag">ROS 2</span>
-            <span class="tag">Kalman &amp; Particle Filters</span>
-            <span class="tag">PID Control</span>
-          </div>
-        </div>
-
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span>William</span><span>Hasey</span></h1>
+      <p>Robotics engineer finishing an MEng at the University of Michigan. I work across controls, state estimation, and embedded hardware, and I like robots that leave the lab: a self-weighing python crate for the Detroit Zoo, a soft pipe-crawling robot, and mobile robots that map unknown spaces on their own.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="resume.pdf" download>Download résumé</a>
+        <a class="btn btn-secondary" href="#projects">See projects</a>
+        <a class="btn btn-secondary" href="mailto:whasey@umich.edu">Email me</a>
       </div>
     </div>
-  </section>
+    <div class="hero-photos">
+      <figure>
+        <img src="media/photos/hiss-crate-angle.jpg" alt="The finished H.I.S.S. transport crate on wheels" />
+        <figcaption>H.I.S.S. crate, Detroit Zoo</figcaption>
+      </figure>
+      <figure>
+        <img src="media/photos/wormbot-prototype.jpg" alt="WormBot soft origami prototype on a workbench" />
+        <figcaption>WormBot</figcaption>
+      </figure>
+      <figure>
+        <img src="media/videos/mbot-escape-run.jpg" alt="MBot driving through a maze with yellow walls" />
+        <figcaption>MBot maze escape</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
 
-  <!-- ── Projects ───────────────────────────────────────────────── -->
-  <section id="projects">
-    <div class="container">
-      <p class="section-label reveal">Projects &amp; Papers</p>
-
-      <div class="project-list">
-
-        <!-- Paper 1 -->
-        <div class="project-card reveal">
-          <p class="project-number">01</p>
-          <h2 class="project-title">H.I.S.S - The heated and Intelligent Snake System</h2>
-          <p class="project-course">Robotics Capstone · Winter 2025</p>
-          <p class="project-desc">
-            Designed for the Detroit Zoo, this project developed a heated transport crate for a reticulated python
-             that automates the weighing process using load cells. The crate uses heat, darkness,
-              and a narrow entryway to naturally motivate the snake to enter,
-               eliminating the need for multiple caretakers to manually carry and restrain the animal.
-                Testing confirmed near-perfect weight accuracy and sufficient heat distribution throughout the enclosure.
-          </p>
-          <div class="project-footer">
-            <a class="project-link" href="papers/hiss.pdf" target="_blank" rel="noopener">Read Paper →</a>
-          </div>
-        </div>
-
-        <!-- Paper 2 -->
-        <div class="project-card reveal">
-          <p class="project-number">02</p>
-          <h2 class="project-title">DiseasedCNN</h2>
-          <p class="project-course">Deep Learning for Robot Perception · Winter 2025</p>
-          <p class="project-desc">
-            This project developed two deep learning models, DiseasedCNN and DiseasedCNN-Lite, capable of identifying 17
-             common crop diseases across 14 species for use in agricultural robotics. 
-             Using a technique called knowledge distillation, the lightweight DiseasedCNN-Lite was trained to
-              mimic the accuracy of its larger teacher model, achieving 87% classification accuracy while being
-               334 times smaller at just 390 kilobytes. The result is a model practical enough to deploy on agricultural
-                robots and drones, where memory and computational power are tightly constrained.
-          </p>
-          <div class="project-footer">
-            <a class="project-link" href="papers/classifier.pdf" target="_blank" rel="noopener">Read Paper →</a>
-          </div>
-        </div>
-
-        <!-- Paper 3 -->
-        <div class="project-card reveal">
-          <p class="project-number">03</p>
-          <h2 class="project-title">WormBot</h2>
-          <p class="project-course">Soft Robotics · Winter 2025</p>
-          <p class="project-desc">
-            This project designed a soft pneumatic pipe-crawling robot for the Robosoft In-pipe
-             Locomotion competition, using three individually controlled kresling origami actuators
-              to navigate through ridged tubing. The robot relied on friction-based locomotion and flexible
-               3D-printed feet to traverse straight sections, turns, and a flexible tube obstacle — successfully
-                completing all higher-priority sections despite a mid-competition actuator leak. The project
-                 demonstrates strong potential for future applications in pipeline inspection, search-and-rescue,
-                  and miniaturized medical robotics.
-          </p>
-          <div class="project-footer">
-            <a class="project-link" href="papers/wormbot.pdf" target="_blank" rel="noopener">Read Paper →</a>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card reveal">
-          <p class="project-number">04</p>
-          <h2 class="project-title">Soft Origami Actuators for Haptics</h2>
-          <p class="project-course">Graduate Research (ROB 590), Prof. R. Brent Gillespie · Fall 2026</p>
-          <p class="project-desc">
-            This research designs rifted Kresling origami prisms as soft actuators for haptic devices. I searched
-            7,774 candidate geometries in Python and narrowed them to 36; the best design compresses to 3.8% of its
-            full height. I derived its dynamics symbolically with Kane's method, matched an independent 6-DOF model
-            within 0.09% across all 42 test designs, and built a browser-based 3D simulator from the generated equations.
-            A first-author paper for the IEEE World Haptics Conference is in preparation.
-          </p>
-          <div class="project-footer">
-            <span class="project-link" style="border:none;cursor:default;">Paper in preparation</span>
-          </div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="project-card reveal">
-          <p class="project-number">05</p>
-          <h2 class="project-title">EKF vs Particle Filter Localization</h2>
-          <p class="project-course">Algorithmic Robotics (EECS 465) · Fall 2025</p>
-          <p class="project-desc">
-            With a teammate, I compared an extended Kalman filter and a particle filter for estimating a PR2
-            robot's pose from noisy position readings in PyBullet. I built the A* path generator, the sensor noise
-            model, the test environments, and the script that runs all 7 test scenarios. The EKF cut position error
-            by 49.5% to 57.3% in every scenario, while the particle filter cut it 73.7% on a zig-zag path with heavy,
-            outlier-prone noise, where the EKF managed 55.1%.
-          </p>
-          <div class="project-footer">
-            <a class="project-link" href="https://github.com/williamm3926/ekf-vs-particle-filter-localization" target="_blank" rel="noopener">View Code →</a>
-          </div>
-        </div>
-
-        <!-- Project 6 -->
-        <div class="project-card reveal">
-          <p class="project-number">06</p>
-          <h2 class="project-title">Autonomous Mapping and Exploration</h2>
-          <p class="project-course">ROB 330 · Fall 2024</p>
-          <p class="project-desc">
-            With a team, I took a LiDAR-equipped differential-drive robot from wheel calibration and odometry to full
-            autonomy. We wrote the C++ together in group programming sessions: I worked out the odometry and particle
-            filter math, designed the A* planner, and co-wrote and debugged the mapping, localization, and exploration
-            code. The final system ran occupancy grid mapping and particle filter SLAM with about 8,000 particles at
-            6 Hz on a Raspberry Pi, and used frontier exploration to map and escape an unknown maze on its own.
-          </p>
-        </div>
-
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <div>
+        <p>I earned my BSE in Robotics from the University of Michigan in 2025 and finish my MEng in Robotics in December 2026. My graduate research with Prof. R. Brent Gillespie designs soft origami actuators for haptic devices, from kinematic search through dynamics modeling and laser-cut prototypes.</p>
+        <p>I also built cloud infrastructure and REST APIs in C# and Azure during two internships at AdvantageCS. Outside the lab, I coordinate intramural sports for University of Michigan Recreation, where I schedule and evaluate about 100 student staff.</p>
+        <p>I'm looking for full-time roles in robotics, controls, and software engineering.</p>
+      </div>
+      <dl class="facts">
+        <dt>Degree</dt><dd>MEng Robotics, University of Michigan</dd>
+        <dt>Graduation</dt><dd>December 2026</dd>
+        <dt>Location</dt><dd>Ann Arbor, MI (open to relocating)</dd>
+        <dt>Email</dt><dd><a href="mailto:whasey@umich.edu">whasey@umich.edu</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/williamm3926">github.com/williamm3926</a></dd>
+      </dl>
+    </div>
+    <div class="skills">
+      <div>
+        <h3>Controls and estimation</h3>
+        <ul><li>PID control and tuning</li><li>State machines</li><li>Kalman and particle filters</li><li>SLAM and motion planning</li></ul>
+      </div>
+      <div>
+        <h3>Software</h3>
+        <ul><li>Python, C++, C#, MATLAB</li><li>ROS 2, PyBullet, PyTorch</li><li>CMake, GoogleTest, Git, Linux</li></ul>
+      </div>
+      <div>
+        <h3>Hardware</h3>
+        <ul><li>Arduino and Raspberry Pi</li><li>Load cells, IMUs, LiDAR</li><li>Relays, solenoid valves, motor drivers</li><li>SolidWorks, machining, 3D printing</li></ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── Résumé ─────────────────────────────────────────────────── -->
-  <section id="resume">
-    <div class="container">
-      <p class="section-label reveal">Résumé</p>
-      <p class="resume-intro reveal">
-        Download my résumé or view it below. Last updated December 17, 2026.
-      </p>
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Each project lists what I built myself. Code, papers, and media are linked where they exist.</p>
 
-      <div class="resume-actions reveal">
-        <!-- Replace href with the path to your actual PDF once you add it to the repo -->
-        <a class="btn-primary" href="resume.pdf" download>↓ Download PDF</a>
-        <a class="btn-secondary" href="https://linkedin.com/in/william-hasey" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <article class="project no-media">
+      <div>
+        <h3>Soft origami actuators for haptics</h3>
+        <p class="context">Graduate research with Prof. R. Brent Gillespie, September 2026 to present</p>
+        <p class="summary">I design rifted Kresling origami prisms as soft actuators for haptic devices. A kinematic search over 7,774 candidate geometries narrowed the field to 36, and the best design compresses to 3.8% of its full height.</p>
+        <ul class="contrib">
+          <li>Derived the dynamics symbolically with Kane's method and matched an independent 6-DOF model within 0.09% across all 42 test designs.</li>
+          <li>Built an arc-length continuation solver to detect snap-through, and a browser-based 3D simulator generated from the same equations.</li>
+          <li>Generated laser-cut layouts for 9 prototype cells from the kinematic model.</li>
+        </ul>
+        <div class="links"><span class="note">First-author paper in preparation for IEEE World Haptics</span></div>
       </div>
+    </article>
 
-      <!--
-        TO EMBED YOUR PDF:
-        1. Add resume.pdf to your repo root
-        2. Replace the .resume-embed div below with:
+    <article class="project">
+      <figure class="project-media"><img src="media/photos/hiss-crate-finished.jpg" alt="The finished H.I.S.S. crate seen from the side" loading="lazy" /></figure>
+      <div>
+        <h3>H.I.S.S.: heated, self-weighing python crate</h3>
+        <p class="context">Robotics capstone for the Detroit Zoo, Winter 2025</p>
+        <p class="summary">A transport crate that uses heat, darkness, and a narrow entryway to draw a reticulated python in on its own, then weighs it, so keepers no longer have to carry and restrain the snake for checkups.</p>
+        <ul class="contrib">
+          <li>Wrote all of the controller code: an 18-state Arduino state machine with LCD menus, rotary-encoder input, and temperature alarms.</li>
+          <li>Wired a 4-cell load cell array to an HX711 ADC and traced bad readings cell by cell, reaching 0.6% to 2.3% of known weights across 9 placements.</li>
+          <li>Switched the heat panel through a relay from 1-Wire temperature probes to hold the crate within 1 °F of its set point.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/williamm3926/hiss-python-crate">Code</a>
+          <a href="papers/hiss.pdf">Paper</a>
+          <a href="media.html#hiss">Photos</a>
+        </div>
+      </div>
+    </article>
 
-        <iframe
-          class="resume-iframe"
-          src="resume.pdf"
-          title="William's Résumé">
-        </iframe>
-      -->
-      <iframe
-        src="resume.pdf"
-        style="width:100%; aspect-ratio: 8.5/11; border: 1px solid var(--border); border-radius: 8px;"
-        title="William's Résumé">
-      </iframe>
+    <article class="project">
+      <figure class="project-media"><img src="media/videos/mbot-escape-map.jpg" alt="SLAM map built by the MBot while escaping a maze" loading="lazy" /></figure>
+      <div>
+        <h3>Autonomous mapping and exploration</h3>
+        <p class="context">ROB 330, Fall 2024</p>
+        <p class="summary">With a team, I took a LiDAR-equipped differential-drive robot from wheel calibration and odometry to full autonomy. We wrote the C++ together in group programming sessions.</p>
+        <ul class="contrib">
+          <li>Worked out the odometry and particle filter math and designed the A* planner.</li>
+          <li>Co-wrote and debugged the mapping, localization, and exploration code.</li>
+          <li>The final system ran particle filter SLAM with about 8,000 particles at 6 Hz on a Raspberry Pi and used frontier exploration to map and escape an unknown maze.</li>
+        </ul>
+        <div class="links"><a href="media.html#mbot">Videos</a></div>
+      </div>
+    </article>
 
+    <article class="project">
+      <figure class="project-media contain"><img src="media/photos/ekf-pf-zigzag.jpg" alt="Plot of the true path, noisy measurements, and filter estimates on a zig-zag path" loading="lazy" /></figure>
+      <div>
+        <h3>EKF vs particle filter localization</h3>
+        <p class="context">Algorithmic robotics (EECS 465), Fall 2025</p>
+        <p class="summary">With a teammate, I compared an extended Kalman filter and a particle filter for estimating a PR2 robot's pose from noisy position readings in PyBullet, across 7 test scenarios.</p>
+        <ul class="contrib">
+          <li>Built the A* path generator, the sensor noise model, the test environments, and the script that runs every scenario.</li>
+          <li>The EKF cut position error 49.5% to 57.3% in every scenario; under heavy-tailed noise, the particle filter cut it 73.7% against the EKF's 55.1%.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/williamm3926/ekf-vs-particle-filter-localization">Code</a>
+          <a href="https://github.com/williamm3926/ekf-vs-particle-filter-localization/blob/main/report/EKF_vs_Particle_Filter_Localization.pdf">Paper</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <figure class="project-media"><img src="media/photos/wormbot-test-setup.jpg" alt="WormBot connected to its valves on the test bench" loading="lazy" /></figure>
+      <div>
+        <h3>WormBot: soft in-pipe robot</h3>
+        <p class="context">Soft robotics (ROB 498), Winter 2025</p>
+        <p class="summary">A pneumatic pipe-crawling robot built from three Kresling origami actuators and flexible 3D-printed feet for the Robosoft In-Pipe Locomotion competition, where it placed in the top three.</p>
+        <ul class="contrib">
+          <li>Wrote the valve-control code that sequences the three actuators over serial commands.</li>
+          <li>The robot cleared straight sections, 90° turns, vertical pipe, and a flexible tube obstacle, despite an actuator leak mid-competition.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/williamm3926/wormbot">Code</a>
+          <a href="papers/wormbot.pdf">Paper</a>
+          <a href="media.html#wormbot">Photos</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <figure class="project-media contain"><img src="media/photos/diseasedcnn-architecture.jpg" alt="Diagram of the DiseasedCNN teacher and DiseasedCNN-Lite student networks" loading="lazy" /></figure>
+      <div>
+        <h3>DiseasedCNN: crop disease detection</h3>
+        <p class="context">Deep learning for robot perception, Winter 2025</p>
+        <p class="summary">With a team, I trained a ResNet50-based classifier on 54,305 PlantVillage images covering 38 classes across 14 crops, then used knowledge distillation to shrink it for agricultural robots and drones.</p>
+        <ul class="contrib">
+          <li>The distilled DiseasedCNN-Lite reached 87% test accuracy at 390 KB, 334 times smaller than the teacher.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/davidsmith097/DiseasedCNN-Lite">Code</a>
+          <a href="papers/classifier.pdf">Paper</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <figure class="project-media"><img src="media/photos/ballbot-1.jpg" alt="The ball-balancing robot with three omni-wheels" loading="lazy" /></figure>
+      <div>
+        <h3>Ball-balancing robot</h3>
+        <p class="context">ROB 311, Fall 2024</p>
+        <p class="summary">With a teammate, I built a robot that balances on a basketball using three omni-wheels, an IMU, and Python PID controllers on a Raspberry Pi.</p>
+        <ul class="contrib">
+          <li>Ran each set of controller gains three or more times and added a moving-average filter to the IMU signal.</li>
+          <li>The robot balanced in short runs but not reliably; we traced the inconsistency to IMU drift, wheel slip, and mounting holes that broke the base's three-way symmetry.</li>
+        </ul>
+        <div class="links"><a href="media.html#ballbot">Photos</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <h2>Résumé</h2>
+    <p class="lead">Updated December 17, 2026. <a href="resume.pdf" download>Download the PDF</a> or read it below.</p>
+    <iframe class="resume-frame" src="resume.pdf" title="William Hasey résumé"></iframe>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lead">The fastest way to reach me is email. I'm happy to talk about full-time roles, research, or any of these projects.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:whasey@umich.edu">whasey@umich.edu</a>
+      <a class="btn btn-secondary" href="https://linkedin.com/in/william-hasey">LinkedIn</a>
+      <a class="btn btn-secondary" href="https://github.com/williamm3926">GitHub</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── Footer ─────────────────────────────────────────────────── -->
-  <footer>
-    <p class="footer-name">William Hasey</p>
-    <ul class="footer-links">
-      <li><a href="mailto:whasey@umich.edu">Email</a></li>
-      <li><a href="https://linkedin.com/in/william-hasey" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/williamm3926" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-  </footer>
+</main>
 
-  <!-- ── Scroll-reveal ──────────────────────────────────────── -->
-  <script>
-    const revealEls = document.querySelectorAll('.reveal');
-
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      }),
-      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
-    );
-
-    revealEls.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add('visible');
-      } else {
-        observer.observe(el);
-      }
-    });
-  </script>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>William Hasey, Ann Arbor, MI</span>
+    <nav aria-label="Footer">
+      <a href="https://linkedin.com/in/william-hasey">LinkedIn</a>
+      <a href="https://github.com/williamm3926">GitHub</a>
+      <a href="mailto:whasey@umich.edu">Email</a>
+    </nav>
+  </div>
+</footer>
 
 </body>
 </html>
